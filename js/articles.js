@@ -247,7 +247,7 @@ function artCardHtml(a){
     <div class="art-card-body">
       <div class="art-k">${esc(tCat(a.cat))}</div><div class="art-title"><a class="art-title-link" href="${articlePath(a)}" onclick="event.preventDefault()">${esc(a.title)}</a></div>
       <div class="art-excerpt">${esc(a.deck)}</div>
-      <div class="art-foot"><span>${esc(a.author)}</span><span class="dot"></span><span>${tDate(a.date)}</span><span class="dot"></span><span>${readTime(a.body)}</span></div>
+      <div class="art-foot"><span>${esc(a.author)}</span><span class="dot"></span><span>${tDate(a.date)}</span><span class="dot"></span><span>${readTime(a.body)}</span>${kindBadge(a)}</div>
     </div></div>`;
 }
 
@@ -272,7 +272,7 @@ function renderHome(cat){
         <div style="font-family:var(--sans);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--rouge);margin-bottom:.5rem">${esc(tCat(hero.cat))}</div>
         <h1 style="font-family:'Oswald',Arial,sans-serif;font-size:clamp(1.6rem,5vw,2.4rem);font-weight:537;line-height:1.2;margin-bottom:.8rem"><a class="art-title-link" href="${articlePath(hero)}" onclick="event.preventDefault()">${esc(hero.title)}</a></h1>
         <p style="font-family:'Inter',var(--sans);font-size:.95rem;line-height:1.7;color:var(--txt-soft);margin-bottom:1rem;font-style:italic">${esc(hero.deck)}</p>
-        <div style="display:flex;flex-wrap:wrap;gap:.6rem;font-family:var(--sans);font-size:10px;color:var(--gris);text-transform:uppercase"><span>${esc(hero.author)}</span><span class="dot"></span><span>${tDate(hero.date)}</span><span class="dot"></span><span>${readTime(hero.body)}</span></div>
+        <div style="display:flex;flex-wrap:wrap;gap:.6rem;font-family:var(--sans);font-size:10px;color:var(--gris);text-transform:uppercase"><span>${esc(hero.author)}</span><span class="dot"></span><span>${tDate(hero.date)}</span><span class="dot"></span><span>${readTime(hero.body)}</span>${kindBadge(hero)}</div>
       </div></div>
       ${rest.length?`<div class="sec-wrap reveal" style="padding-top:1.5rem"><div class="sec-head"><span class="sec-name">${catLabel}</span></div><div class="grid-articles">${rest.map(a=>artCardHtml(a)).join('')}</div></div>`:''}`;
   } else {
@@ -283,7 +283,7 @@ function renderHome(cat){
           <div style="font-family:var(--sans);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--rouge);margin-bottom:.8rem">${esc(tCat(hero.cat))}</div>
           <h1 style="font-family:'Oswald',Arial,sans-serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:537;line-height:1.15;margin-bottom:1rem"><a class="art-title-link" href="${articlePath(hero)}" onclick="event.preventDefault()">${esc(hero.title)}</a></h1>
           <p style="font-family:'Inter',var(--sans);font-size:1rem;line-height:1.75;color:var(--txt-soft);margin-bottom:1.4rem;font-style:italic">${esc(hero.deck)}</p>
-          <div style="display:flex;align-items:center;gap:1rem;font-family:var(--sans);font-size:10px;color:var(--gris);text-transform:uppercase"><span>${esc(hero.author)}</span><span class="dot"></span><span>${tDate(hero.date)}</span><span class="dot"></span><span>${readTime(hero.body)}</span></div>
+          <div style="display:flex;align-items:center;gap:1rem;font-family:var(--sans);font-size:10px;color:var(--gris);text-transform:uppercase"><span>${esc(hero.author)}</span><span class="dot"></span><span>${tDate(hero.date)}</span><span class="dot"></span><span>${readTime(hero.body)}</span>${kindBadge(hero)}</div>
         </div>
         <div style="padding-left:2.5rem;padding-top:.5rem">
           <div style="font-family:var(--sans);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gris);margin-bottom:1.5rem;padding-bottom:.7rem;border-bottom:.5px solid var(--gris-clair)">${t('home_alire')}</div>
@@ -320,7 +320,7 @@ async function openArticle(id,fromPage='home'){
     <div class="art-full-deck">${esc(a.deck)}</div>
     <div class="art-full-meta">
       <span>${t('home_par')} <a class="author-chip" href="/${authorSlug}/" onclick="event.preventDefault();${authorUser?`showPage('profile');openProfile(${jsArg(authorUser.id)})`:`window.location.href=this.href`}">${esc(a.author)}</a></span>
-      <span class="dot"></span><span>${tDate(a.date)}</span><span class="dot"></span><span>${readTime(a.body)} ${t('home_read')}</span>
+      <span class="dot"></span><span>${tDate(a.date)}</span><span class="dot"></span><span>${readTime(a.body)} ${t('home_read')}</span>${kindBadge(a)}
     </div>
     ${a.img?`<div class="art-full-cover"><img ${imageAttrs(a.img,{maxWidth:1600,sizes:'100vw',alt:a.title})} onerror="coverFallback(this,${a.id})"></div><div class="art-full-caption">${esc(tCat(a.cat))} — ${tDate(a.date)}</div>`:''}
     <div class="art-full-body">${bodyContent}</div>`;

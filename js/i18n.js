@@ -25,6 +25,7 @@ const I18N = {
     nav_admin:"Admin", nav_login:"S'abonner / Connexion", nav_logout:"Déconnexion", nav_privacy:"Confidentialité", nav_rules:"Conditions d’utilisation", footer_developed:"Développé par Ruben Kagbanon", footer_founder:"Fondateur Sosthene Jichi",
 
     lbl_rubrique:"Rubrique *", lbl_corps:"Corps de l'article *",
+    lbl_kind:"Type de publication", kind_none:"Article (aucune mention)", kind_etude:"Étude", kind_recherche:"Recherche", kind_analyse:"Analyse", kind_memoire:"Mémoire", kind_these:"Thèse", kind_rapport:"Rapport", kind_tribune:"Tribune",
 
     admin_access:"Accès réservé à l'administrateur.", admin_btn_login:"Se connecter",
     admin_badge:"Espace administrateur", admin_members:"Membres", admin_codes:"Codes d'accès",
@@ -104,6 +105,7 @@ const I18N = {
     nav_admin:"Admin", nav_login:"Subscribe / Log in", nav_logout:"Log out", nav_privacy:"Privacy", nav_rules:"Terms of Use", footer_developed:"Developed by Ruben Kagbanon", footer_founder:"Founder Sosthene Jichi",
 
     lbl_rubrique:"Category *", lbl_corps:"Article body *",
+    lbl_kind:"Publication type", kind_none:"Article (no label)", kind_etude:"Study", kind_recherche:"Research", kind_analyse:"Analysis", kind_memoire:"Dissertation", kind_these:"Thesis", kind_rapport:"Report", kind_tribune:"Op-ed",
 
     admin_access:"Access restricted to the administrator.", admin_btn_login:"Log in",
     admin_badge:"Administrator area", admin_members:"Members", admin_codes:"Access codes",
@@ -207,6 +209,16 @@ function normalizeCategory(cat){
 function tCat(cat){
   const normalized = normalizeCategory(cat);
   return _lang==='en' ? (CAT_EN[normalized] || normalized) : normalized;
+}
+// Type de publication (étude, thèse…) : libellé traduit, vide si aucun
+const ARTICLE_KINDS=['etude','recherche','analyse','memoire','these','rapport','tribune'];
+function tKind(kind){
+  return ARTICLE_KINDS.includes(kind) ? t(`kind_${kind}`) : '';
+}
+// Mention affichée après le temps de lecture (rien pour un article simple)
+function kindBadge(a){
+  const label=tKind(a?.kind);
+  return label ? `<span class="dot"></span><span class="art-kind">${label}</span>` : '';
 }
 function tEmptyCategory(cat){
   return _lang==='en'

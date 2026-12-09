@@ -129,6 +129,7 @@ function loadDraft(){
 function currentDraft(){
   return {
     cat: document.getElementById('f-cat')?.value || '',
+    kind: document.getElementById('f-kind')?.value || '',
     author: document.getElementById('f-author')?.value || '',
     title: document.getElementById('f-title')?.value || '',
     deck: document.getElementById('f-deck')?.value || '',
@@ -225,6 +226,7 @@ async function renderWritePage(){
       editorBlocks = draft.blocks;
       document.getElementById('f-cat').value = draft.cat || '';
       toggleCustomCategoryInput('f-cat','f-custom-cat');
+      document.getElementById('f-kind').value = ARTICLE_KINDS.includes(draft.kind) ? draft.kind : '';
       document.getElementById('f-author').value = draft.author || `${currentUser.first} ${currentUser.last}`;
       document.getElementById('f-title').value = draft.title || '';
       document.getElementById('f-deck').value = draft.deck || '';
@@ -237,6 +239,7 @@ async function renderWritePage(){
     } else {
       document.getElementById('f-cat').value = '';
       toggleCustomCategoryInput('f-cat','f-custom-cat');
+      document.getElementById('f-kind').value = '';
       document.getElementById('f-author').value = `${currentUser.first} ${currentUser.last}`;
       document.getElementById('f-title').value = '';
       document.getElementById('f-deck').value = '';
@@ -509,7 +512,8 @@ function previewArticle(){
   document.getElementById('preview-cat').textContent=tCat(cat);
   document.getElementById('preview-title').textContent=title;
   document.getElementById('preview-deck').textContent=deck;
-  document.getElementById('preview-meta').textContent=`${t('home_par')} ${author}`;
+  const previewKind=tKind(document.getElementById('f-kind')?.value);
+  document.getElementById('preview-meta').textContent=`${t('home_par')} ${author}${previewKind?` · ${previewKind}`:''}`;
   const coverWrap=document.getElementById('preview-cover-wrap');
   coverWrap.style.display=_coverData?'block':'none';
   if(_coverData)document.getElementById('preview-cover').src=_coverData;
@@ -530,6 +534,8 @@ async function publishArticle(){
   const customCat = document.getElementById('f-custom-cat')?.value.trim() || '';
   const cat = normalizeCategory(selectedCat === 'Autres' ? customCat || 'Autres' : selectedCat);
   const author=document.getElementById('f-author').value.trim();
+  const kindValue=document.getElementById('f-kind')?.value||'';
+  const kind=ARTICLE_KINDS.includes(kindValue)?kindValue:null;
   if(!title||!deck||!cat||!author){ showToast(t('toast_required_fields')); return; }
   const bodyText = editorBlocks.filter(b=>['paragraph','quote','infobox','h1','h2','h3'].includes(b.type))
     .map(b=>stripHtml(b.html)).join('\n\n').trim();
@@ -560,7 +566,7 @@ async function publishArticle(){
     return;
   }
   const isAdmin=isOwner();
-  const a = { id, owner_id:authUser.id, title, deck, cat, author, img:_coverData||'', body:bodyText, bodyHtml, date:today(), reads:0, status:isAdmin?'published':'pending', lang:_lang };
+  const a = { id, owner_id:authUser.id, title, deck, cat, author, img:_coverData||'', body:bodyText, bodyHtml, date:today(), reads:0, status:isAdmin?'published':'pending', lang:_lang, kind };
   const btn=document.getElementById('btn-publish'); btn.disabled=true;
   let saveError;
   try{
@@ -583,6 +589,7 @@ async function publishArticle(){
   editorBlocks=[];
   _coverData='';
   document.getElementById('f-cat').value='';
+  document.getElementById('f-kind').value='';
   document.getElementById('f-author').value=`${currentUser.first} ${currentUser.last}`;
   document.getElementById('f-title').value='';
   document.getElementById('f-deck').value='';

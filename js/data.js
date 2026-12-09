@@ -62,7 +62,10 @@ async function fetchData(){
     {data:urlImgRows},
     {data:dataImgRows}
   ]=await Promise.all([
-    visible(_sb.from('articles').select('id, owner_id, title, deck, cat, author, body, date, reads, status, lang').order('id')),
+    visible(_sb.from('articles').select('id, owner_id, title, deck, cat, author, body, date, reads, status, lang, kind').order('id'))
+      .then(res=>isMissingKindColumn(res.error)   // base pas encore mise à jour
+        ? visible(_sb.from('articles').select('id, owner_id, title, deck, cat, author, body, date, reads, status, lang').order('id'))
+        : res),
     // L'e-mail des membres n'est pas public (seul l'admin l'obtient, voir plus bas)
     _sb.from('profiles').select('id, first, last, joined, avatar, bio, level'),
     visible(_sb.from('articles').select('id, img').not('img','is',null).not('img','like','data:%')),
@@ -136,11 +139,22 @@ function loadData(force=false) {
   return dataLoadPromise;
 }
 
+// Base pas encore mise à jour (colonne « kind » absente)
+function isMissingKindColumn(error){
+  const msg=String(error?.message||'');
+  return !!error && /kind/i.test(msg) && /column|schema cache/i.test(msg);
+}
 async function saveArticle(a) {
-  const {error}=await _sb.from('articles').upsert({
+  const row={
     id:a.id,owner_id:a.owner_id,title:a.title,deck:a.deck,cat:a.cat,author:a.author,
-    img:a.img,body:a.body,body_html:a.bodyHtml,date:a.date,reads:a.reads||0,status:a.status||'pending',lang:a.lang||'fr'
-  });
+    img:a.img,body:a.body,body_html:a.bodyHtml,date:a.date,reads:a.reads||0,status:a.status||'pending',lang:a.lang||'fr',
+    kind:a.kind||null
+  };
+  let {error}=await _sb.from('articles').upsert(row);
+  if(isMissingKindColumn(error)){
+    const {kind,...rest}=row;
+    ({error}=await _sb.from('articles').upsert(rest));
+  }
   if(error)console.error('saveArticle',error);
   writeDataCache();
   return error || null;
