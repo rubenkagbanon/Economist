@@ -218,7 +218,7 @@ function tKind(kind){
 // Mention affichée après le temps de lecture (rien pour un article simple)
 function kindBadge(a){
   const label=tKind(a?.kind);
-  return label ? `<span class="dot"></span><span class="art-kind">${label}</span>` : '';
+  return label ? `<span class="dot"></span><span>${label}</span>` : '';
 }
 function tEmptyCategory(cat){
   return _lang==='en'

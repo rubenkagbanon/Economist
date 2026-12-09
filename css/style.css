@@ -244,7 +244,6 @@ nav{background:rgba(255,255,255,0.97);backdrop-filter:blur(8px);border-bottom:1p
 .art-k{font-family:var(--sans);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--rouge);margin-bottom:.5rem;}
 .art-title{font-family:'Oswald',Arial,sans-serif;font-size:1.15rem;font-weight:537;line-height:1.35;margin-bottom:.55rem;transition:color .2s;}
 .art-excerpt{font-family:'Inter',var(--sans);font-size:.85rem;line-height:1.7;color:var(--txt-mut);font-weight:300;margin-bottom:.8rem;}
-.art-kind{display:inline-block;padding:2px 8px;border:.5px solid var(--rouge);color:var(--rouge);font-family:var(--sans);font-size:inherit;letter-spacing:.12em;text-transform:uppercase;line-height:1.4;white-space:nowrap}
 .art-foot{display:flex;align-items:center;gap:.8rem;font-family:var(--sans);font-size:10px;color:var(--gris);text-transform:uppercase;flex-wrap:wrap}
 .dot{width:3px;height:3px;border-radius:50%;background:var(--rouge);display:inline-block;flex-shrink:0}
 
