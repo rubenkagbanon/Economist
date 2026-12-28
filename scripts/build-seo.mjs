@@ -241,6 +241,33 @@ async function main() {
     if (own.length) sitemap.push({ loc: url, priority: '0.6', changefreq: 'weekly' });
   }
 
+  // Pages légales : vraies URL /privacy/ et /terms/ (code 200 au lieu de 404).
+  // Google, l'écran de consentement Google OAuth et les anciens liens pointent
+  // vers ces adresses. Le JavaScript affiche la bonne page via pageFromPath().
+  const LEGAL = [
+    { slug: 'privacy', articleId: 'privacy-article', title: 'Politique de confidentialité',
+      description: 'Politique de confidentialité d’EconGlobe : informations collectées, utilisation, services tiers, conservation et droits des utilisateurs.' },
+    { slug: 'terms', articleId: 'rules-article', title: 'Conditions d’utilisation',
+      description: 'Conditions d’utilisation d’EconGlobe : compte et accès, contenus et droits, sécurité et modération.' }
+  ];
+  for (const page of LEGAL) {
+    const m = template.match(new RegExp(`<article class="help-article" id="${page.articleId}">([\\s\\S]*?)</article>`));
+    if (!m) throw new Error(`index.html : #${page.articleId} introuvable`);
+    const url = `${SITE}/${page.slug}/`;
+    const html = buildPage(template, {
+      lang: 'fr', title: page.title, description: page.description, url, image: DEFAULT_IMAGE, type: 'website',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [organization, { '@type': 'WebPage', url, name: page.title, description: page.description, inLanguage: 'fr', publisher: { '@id': `${SITE}/#organization` } }]
+      },
+      noscript: `    <article>${m[1].replace(/<button[\s\S]*?<\/button>/g, '')}</article>`
+    });
+    const dir = path.join(ROOT, page.slug);
+    await mkdir(dir, { recursive: true });
+    await writeFile(path.join(dir, 'index.html'), html);
+    sitemap.push({ loc: url, priority: '0.3', changefreq: 'yearly' });
+  }
+
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemap.map(u => `  <url>

@@ -61,9 +61,14 @@ function showPage(name){
       ? 'EconGlobe | Politique de confidentialité'
       : 'EconGlobe | Actualités et analyse dans plusieurs domaines';
   if(name!=='profile'&&name!=='article') resetProfileShareMetadata();
+  // Pages légales : titre et canonical propres (sinon Google les prend pour l'accueil)
+  if(name==='privacy'||name==='rules'){
+    document.title=name==='rules'?'EconGlobe | Conditions d’utilisation':'EconGlobe | Politique de confidentialité';
+    setCanonicalUrl(name==='rules'?'/terms/':'/privacy/');
+  }
   document.body.classList.toggle('legal-view', name==='rules' || name==='privacy');
   const currentPath=window.location.pathname.replace(/\/+$/,'')||'/';
-  const route=name==='privacy'?'/?page=privacy':name==='rules'?'/?page=rules':name==='article'&&currentArticleRoute?currentArticleRoute:name==='profile'&&currentPath!=='/'?`${currentPath}/`:'/';
+  const route=name==='privacy'?'/privacy/':name==='rules'?'/terms/':name==='article'&&currentArticleRoute?currentArticleRoute:name==='profile'&&currentPath!=='/'?`${currentPath}/`:'/';
   const currentUrl=window.location.pathname+window.location.search;
   if(window.location.protocol!=='file:' && currentUrl!==route){
     try{ window.history.pushState({page:name},'',route); }catch(e){}
