@@ -278,7 +278,7 @@ function translateLegalPages(){
   setLegalText('#privacy-article section h3', ['Information you provide','Usage-related information','Google sign-in']);
   setLegalText('#privacy-article section p', [
     'This policy applies to the EconGlobe website and its reading, search, account creation and article publishing features.',
-    'It explains the information we receive, how it is used and the choices available to you. It does not replace the service rules available on the <a href="/?page=rules" onclick="event.preventDefault();showPage(\'rules\')">Terms of Use</a> page.',
+    'It explains the information we receive, how it is used and the choices available to you. It does not replace the service rules available on the <a href="/terms/" onclick="event.preventDefault();showPage(\'rules\')">Terms of Use</a> page.',
     'When you create or update an account, we may receive your first name, last name, email address, biography and profile photo. When you publish, we store the title, deck, text, images, sources and credits associated with the article.',
     'The service may record information needed to operate, such as your sign-in session, selected language, visual theme and article reading statistics.',
     'Location: on your first visit, your browser asks whether you allow EconGlobe to know your position. If you accept, we record your country, region, city, district and GPS coordinates; if you decline, we only estimate your country from your device’s time zone. You are only asked once; if you have an account, the request may exceptionally be repeated once to update your position. The sections and authors you read are also noted, only in your browser, to suggest articles close to your interests.',
@@ -307,7 +307,7 @@ function translateLegalPages(){
     'EconGlobe may hide or remove content, limit a feature or suspend an account when a rule is broken, a security risk is identified or a legal obligation requires it.',
     'The service may change, be updated or experience temporary interruptions. Reading statistics, recommendations and article visibility may vary as the platform operates.',
     'EconGlobe does not guarantee that every piece of content will be published, recommended or available without interruption.',
-    'Data related to your account and use of the service is handled according to our <a href="/?page=privacy" onclick="event.preventDefault();showPage(\'privacy\')">Privacy Policy</a>.',
+    'Data related to your account and use of the service is handled according to our <a href="/privacy/" onclick="event.preventDefault();showPage(\'privacy\')">Privacy Policy</a>.',
     'If you have a question about these terms or want to report content, write to <a href="mailto:econglobe26@gmail.com">econglobe26@gmail.com</a>.'
   ]);
 }
